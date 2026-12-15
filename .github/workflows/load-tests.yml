@@ -1,0 +1,30 @@
+name: Load Tests (Artillery)
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'QA-Advanced-Spring/load-test.yml'
+      - '.github/workflows/load-tests.yml'
+  workflow_dispatch:
+jobs:
+  load-test:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: QA-Advanced-Spring
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: lts/*
+    - name: Install dependencies
+      run: npm install
+    - name: Run Artillery load test
+      run: npx artillery run load-test.yml --output artillery-report.json
+    - uses: actions/upload-artifact@v4
+      if: ${{ !cancelled() }}
+      with:
+        name: artillery-report
+        path: QA-Advanced-Spring/artillery-report.json
+        retention-days: 30
