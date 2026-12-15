@@ -10,7 +10,7 @@ module.exports = defineConfig({
   reporter: 'html',
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
-    baseURL: 'https://petstore.swagger.io/v2',
+    baseURL: 'https://petstore.swagger.io/v2/', // слеш у кінці обов'язковий
     extraHTTPHeaders: {
       'Accept': 'application/json',
       'Content-Type': 'application/json',
