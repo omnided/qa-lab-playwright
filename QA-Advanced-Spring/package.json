@@ -1,0 +1,7 @@
+{
+  "name": "qa-advanced-spring",
+  "version": "1.0.0",
+  "description": "API autotests for Swagger Petstore (Playwright)",
+  "scripts": { "test": "npx playwright test --project=chromium", "report": "npx playwright show-report" },
+  "devDependencies": { "@playwright/test": "^1.49.0", "@types/node": "^22.0.0" }
+}
