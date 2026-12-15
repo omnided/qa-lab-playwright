@@ -28,13 +28,14 @@ test('Повний життєвий цикл улюбленця (CRUD)', async (
   expect(fetchedPet.id).toBe(petId);
   console.log('✅ Котик успішно знайдений у базі!');
 
-  // 3. DELETE (DELETE) - Видаляємо
-  const deleteResponse = await request.delete(`pet/${petId}`);
-  expect(deleteResponse.status()).toBe(200);
-  console.log('✅ Котик успішно видалений!');
+  // ЕКСПЕРИМЕНТ (етап 4): кроки 3 і 4 тимчасово закоментовані, щоб котик лишився в базі
+  // // 3. DELETE (DELETE) - Видаляємо
+  // const deleteResponse = await request.delete(`pet/${petId}`);
+  // expect(deleteResponse.status()).toBe(200);
+  // console.log('✅ Котик успішно видалений!');
 
-  // 4. VERIFY DELETED (GET) - Перевіряємо, що його більше немає
-  const verifyDelete = await request.get(`pet/${petId}`);
-  expect(verifyDelete.status()).toBe(404); // 404 Not Found - це саме те, що ми очікуємо
-  console.log('✅ Перевірка підтвердила: котика більше немає (404 Not Found).');
+  // // 4. VERIFY DELETED (GET) - Перевіряємо, що його більше немає
+  // const verifyDelete = await request.get(`pet/${petId}`);
+  // expect(verifyDelete.status()).toBe(404); // 404 Not Found - це саме те, що ми очікуємо
+  // console.log('✅ Перевірка підтвердила: котика більше немає (404 Not Found).');
 });
