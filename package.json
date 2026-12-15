@@ -1,0 +1,7 @@
+{
+  "name": "qa-lab-playwright",
+  "version": "1.0.0",
+  "description": "My first QA autotest project",
+  "scripts": { "test": "npx playwright test", "report": "npx playwright show-report" },
+  "devDependencies": { "@playwright/test": "^1.49.0", "@types/node": "^22.0.0" }
+}
