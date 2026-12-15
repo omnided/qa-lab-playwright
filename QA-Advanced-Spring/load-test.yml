@@ -1,9 +1,9 @@
 config:
   target: 'https://petstore.swagger.io/v2'
   phases:
-    - duration: 10
-      arrivalRate: 5
-      name: "Warm up phase"
+    - duration: 20
+      arrivalRate: 50
+      name: "Stress Test (Стресове навантаження)"
 scenarios:
   - name: "Create pet objects"
     flow:
